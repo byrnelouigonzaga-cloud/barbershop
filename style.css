@@ -1,0 +1,33 @@
+:root {
+  --bg: #1a1a1a;
+  --text: #f3ead8;
+  --accent: #b8924a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 8%;
+}
