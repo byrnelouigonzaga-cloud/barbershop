@@ -48,7 +48,28 @@ loader.load(
 );
 // Scroll animation: the chair spins and swings left and right through the sections
 gsap.registerPlugin(ScrollTrigger);
+// Text and card reveal animations (skipped for people who prefer reduced motion)
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.from('.hero-text > *', {
+    opacity: 0,
+    y: 30,
+    duration: 0.9,
+    stagger: 0.15,
+    ease: 'power2.out'
+  });
 
+  gsap.utils
+    .toArray('section h2, .service-card, .price-list li, .gallery-grid img, .visit-grid > div')
+    .forEach((el) => {
+      gsap.from(el, {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+}
 const scrollTl = gsap.timeline({
   scrollTrigger: {
     trigger: 'main',
