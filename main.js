@@ -21,10 +21,10 @@ scene.add(keyLight);
 const rimLight = new THREE.DirectionalLight(0x88aaff, 1.2);
 rimLight.position.set(-5, 2, -4);
 scene.add(rimLight);
-
+const side = window.innerWidth < 768 ? 0 : 2;
 // The pivot is what we rotate, so the chair spins around its own center
 const pivot = new THREE.Group();
-pivot.position.x = 2;
+pivot.position.x = side;
 scene.add(pivot);
 
 const loader = new GLTFLoader();
@@ -81,10 +81,10 @@ const scrollTl = gsap.timeline({
 
 scrollTl
   .to(pivot.rotation, { y: Math.PI * 4, duration: 4, ease: 'none' }, 0)
-  .to(pivot.position, { x: -2, duration: 1, ease: 'power1.inOut' }, 0)
-  .to(pivot.position, { x: 2, duration: 1, ease: 'power1.inOut' }, 1)
-  .to(pivot.position, { x: -2, duration: 1, ease: 'power1.inOut' }, 2)
-  .to(pivot.position, { x: 2, duration: 1, ease: 'power1.inOut' }, 3);
+.to(pivot.position, { x: -side, duration: 1, ease: 'power1.inOut' }, 0)
+  .to(pivot.position, { x: side, duration: 1, ease: 'power1.inOut' }, 1)
+  .to(pivot.position, { x: -side, duration: 1, ease: 'power1.inOut' }, 2)
+  .to(pivot.position, { x: side, duration: 1, ease: 'power1.inOut' }, 3);
 function animate() {
   requestAnimationFrame(animate);
   renderer.render(scene, camera);
