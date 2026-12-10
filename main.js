@@ -9,7 +9,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 1, 6);
+camera.position.set(0, 0, 7);
 
 // Lighting
 scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -37,7 +37,7 @@ loader.load(
     const box = new THREE.Box3().setFromObject(chair);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
-    const scale = 3 / size.y;
+    const scale = 4.0 / size.y;
 
     chair.scale.setScalar(scale);
     chair.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
