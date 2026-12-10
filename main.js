@@ -46,10 +46,26 @@ loader.load(
   undefined,
   (error) => console.error('Chair failed to load:', error)
 );
+// Scroll animation: the chair spins and swings left and right through the sections
+gsap.registerPlugin(ScrollTrigger);
 
+const scrollTl = gsap.timeline({
+  scrollTrigger: {
+    trigger: 'main',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: 1
+  }
+});
+
+scrollTl
+  .to(pivot.rotation, { y: Math.PI * 4, duration: 4, ease: 'none' }, 0)
+  .to(pivot.position, { x: -2, duration: 1, ease: 'power1.inOut' }, 0)
+  .to(pivot.position, { x: 2, duration: 1, ease: 'power1.inOut' }, 1)
+  .to(pivot.position, { x: -2, duration: 1, ease: 'power1.inOut' }, 2)
+  .to(pivot.position, { x: 2, duration: 1, ease: 'power1.inOut' }, 3);
 function animate() {
   requestAnimationFrame(animate);
-  pivot.rotation.y += 0.005; // temporary slow spin, scroll control comes next
   renderer.render(scene, camera);
 }
 animate();

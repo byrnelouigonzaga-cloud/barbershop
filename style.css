@@ -190,3 +190,12 @@ main {
   position: relative;
   z-index: 1;
 }
+.service-card,
+.visit-grid > div {
+  background: rgba(26, 26, 26, 0.85);
+}
+
+.price-list,
+.gallery-grid {
+  background: rgba(26, 26, 26, 0.7);
+}
