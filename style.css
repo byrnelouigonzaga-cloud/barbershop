@@ -132,3 +132,32 @@ section {
   object-fit: cover;
   border-radius: 6px;
 }
+#visit {
+  min-height: auto;
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.visit-grid h3 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.visit-grid p {
+  margin-bottom: 14px;
+}
+
+.hours {
+  list-style: none;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(243, 234, 216, 0.2);
+}
