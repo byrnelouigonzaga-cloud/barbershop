@@ -161,3 +161,18 @@ section {
   padding: 10px 0;
   border-bottom: 1px solid rgba(243, 234, 216, 0.2);
 }
+.site-footer {
+  padding: 40px 8%;
+  text-align: center;
+  border-top: 1px solid rgba(243, 234, 216, 0.2);
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+.site-footer .note {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin-top: 8px;
+}
