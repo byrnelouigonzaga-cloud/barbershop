@@ -71,3 +71,26 @@ section {
   text-decoration: none;
   border-radius: 4px;
 }
+#hero {
+  display: flex;
+  align-items: center;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+#hero h1 {
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  line-height: 1;
+  margin: 12px 0 28px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--accent);
+  margin-left: 12px;
+}
