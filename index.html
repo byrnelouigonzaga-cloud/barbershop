@@ -7,8 +7,17 @@ git add index.html style.css<title>BARBER.JCK | Calbayog City</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
+    <canvas id="scene"></canvas>
     <header class="site-header">
     <a href="#hero" class="brand">BARBER.JCK</a>
     <nav>
@@ -87,5 +96,6 @@ git add index.html style.css<title>BARBER.JCK | Calbayog City</title>
     </p>
     <p class="note">Student project. Shop name and photos used with the owner's permission.</p>
   </footer>
+    <script type="module" src="main.js"></script>
 </body>
 </html>
