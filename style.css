@@ -245,3 +245,8 @@ main {
     opacity: 0.4;
   }
 }
+@media (max-width: 899px) {
+  #scene {
+    opacity: 0.45;
+  }
+}
