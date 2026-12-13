@@ -61,30 +61,28 @@ window.addEventListener('resize', fitToScreen);
 // matchMedia rebuilds it whenever the window crosses the 900px line.
 gsap.registerPlugin(ScrollTrigger);
 
-function buildScrollAnimation(side, chairScale) {
+function buildScrollAnimation(side, chairScale, exit) {
   pivot.scale.setScalar(chairScale);
-  pivot.position.x = side;
+  pivot.position.set(side, 0, 0);
+  pivot.rotation.y = 0;
 
+  // Runs only while the hero scrolls away, then the chair is out of frame
   gsap
     .timeline({
       scrollTrigger: {
-        trigger: 'main',
+        trigger: '#hero',
         start: 'top top',
-        end: 'bottom bottom',
+        end: 'bottom 40%',
         scrub: 1
       }
     })
-    .to(pivot.rotation, { y: Math.PI * 4, duration: 4, ease: 'none' }, 0)
-    .to(pivot.position, { x: -side, duration: 1, ease: 'power1.inOut' }, 0)
-    .to(pivot.position, { x: side, duration: 1, ease: 'power1.inOut' }, 1)
-    .to(pivot.position, { x: -side, duration: 1, ease: 'power1.inOut' }, 2)
-    .to(pivot.position, { x: side, duration: 1, ease: 'power1.inOut' }, 3);
+    .to(pivot.rotation, { y: Math.PI * 2, ease: 'none' }, 0)
+    .to(pivot.position, { ...exit, ease: 'power1.in' }, 0);
 }
 
 const mm = gsap.matchMedia();
-mm.add('(min-width: 900px)', () => buildScrollAnimation(2, 1));    // desktop: chair beside the text
-mm.add('(max-width: 899px)', () => buildScrollAnimation(0, 0.7));  // small screens: smaller, centered, behind the text
-
+mm.add('(min-width: 900px)', () => buildScrollAnimation(2, 1, { x: 9 }));   // desktop: slides out to the right
+mm.add('(max-width: 899px)', () => buildScrollAnimation(0, 0.7, { y: 7 })); // small screens: lifts out the top
 // Text and card reveal animations (skipped for people who prefer reduced motion)
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   gsap.from('.hero-text > *', {
