@@ -82,8 +82,8 @@ function buildScrollAnimation(side, chairScale) {
 }
 
 const mm = gsap.matchMedia();
-mm.add('(min-width: 900px)', () => buildScrollAnimation(2, 1));      // desktop: chair beside the text
-mm.add('(max-width: 899px)', () => buildScrollAnimation(0, 0.7));    // small screens: smaller, centered, behind the text
+mm.add('(min-width: 900px)', () => buildScrollAnimation(2, 1));    // desktop: chair beside the text
+mm.add('(max-width: 899px)', () => buildScrollAnimation(0, 0.7));  // small screens: smaller, centered, behind the text
 
 // Text and card reveal animations (skipped for people who prefer reduced motion)
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
