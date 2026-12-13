@@ -197,7 +197,7 @@ main {
 
 .price-list,
 .gallery-grid {
-  background: rgba(26, 26, 26, 0.7);
+  background: rgba(26, 26, 26, 0.95);
 }
 #services {
   min-height: auto;
